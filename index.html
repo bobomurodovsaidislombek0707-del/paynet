@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UZPAYNET</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Manrope',sans-serif;
+}
+
+:root{
+    --green:#21b363;
+    --green-gradient:linear-gradient(135deg,#21b363 0%,#2bd67b 100%);
+    --dark:#1d1d1f;
+    --gray:#86868b;
+    --light-bg:#f5f7f9;
+}
+
+body{
+    background:#fff;
+    color:var(--dark);
+    line-height:1.6;
+}
+
+/* HEADER */
+
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(20px);
+    z-index:1000;
+    border-bottom:1px solid rgba(0,0,0,0.05);
+}
+
+.nav-container{
+    max-width:1200px;
+    margin:0 auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:800;
+    color:var(--green);
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin:0 20px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:var(--dark);
+    font-weight:600;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:var(--green);
+}
+
+.btn-reg{
+    background:var(--green-gradient);
+    color:white;
+    padding:12px 25px;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:700;
+    cursor:pointer;
+    border:none;
+    font-size:15px;
+    transition:0.3s;
+}
+
+.btn-reg:hover{
+    transform:scale(1.04);
+    box-shadow:0 6px 20px rgba(33,179,99,0.35);
+}
+
+/* HERO */
+
+.hero{
+    padding:180px 20px 100px;
+    background:radial-gradient(circle at 80% 20%, #e9f7ef 0%, #ffffff 50%);
+}
+
+.hero-content{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    gap:50px;
+}
+
+.hero-text{
+    flex:1;
+}
+
+.hero-text h1{
+    font-size:64px;
+    line-height:1.1;
+    margin-bottom:25px;
+}
+
+.hero-text span{
+    color:var(--green);
+}
+
+.hero-text p{
+    font-size:20px;
+    color:var(--gray);
+    margin-bottom:40px;
+}
+
+.hero-image{
+    flex:1;
+    text-align:right;
+    animation:float 5s ease-in-out infinite;
+}
+
+.hero-image img{
+    width:100%;
+    max-width:500px;
+    border-radius:30px;
+}
+
+@keyframes float{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-25px); }
+}
+
+/* XIZMATLAR */
+
+#tolovlar{
+    max-width:1200px;
+    margin:auto;
+    padding:100px 20px;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title h2{
+    font-size:42px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:var(--light-bg);
+    padding:40px;
+    border-radius:30px;
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    background:white;
+    box-shadow:0 25px 50px rgba(0,0,0,0.08);
+}
+
+.icon{
+    font-size:45px;
+    margin-bottom:20px;
+    display:block;
+}
+
+.card h3{
+    margin-bottom:15px;
+    font-size:24px;
+}
+
+.card p{
+    color:var(--gray);
+    margin-bottom:20px;
+}
+
+.pay-btn{
+    background:var(--green-gradient);
+    color:white;
+    border:none;
+    padding:13px 25px;
+    border-radius:12px;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.pay-btn:hover{
+    transform:scale(1.05);
+}
+
+/* ============================================
+   TO'LOV MODAL
+   ============================================ */
+
+.payment-modal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.payment-modal.active{
+    display:flex;
+}
+
+.modal-content{
+    background:white;
+    width:90%;
+    max-width:450px;
+    padding:40px;
+    border-radius:30px;
+    position:relative;
+    animation:popup 0.3s ease;
+}
+
+.modal-content h2{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.modal-content form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.modal-content input,
+.modal-content select{
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    font-size:16px;
+    outline:none;
+    font-family:'Manrope',sans-serif;
+}
+
+.modal-content input:focus,
+.modal-content select:focus{
+    border-color:var(--green);
+}
+
+.submit-btn{
+    background:var(--green-gradient);
+    color:white;
+    border:none;
+    padding:15px;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    font-family:'Manrope',sans-serif;
+}
+
+/* ============================================
+   RO'YXATDAN O'TISH MODAL
+   ============================================ */
+
+.reg-modal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.55);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    backdrop-filter:blur(4px);
+}
+
+.reg-modal.active{
+    display:flex;
+}
+
+.reg-box{
+    background:#fff;
+    width:92%;
+    max-width:520px;
+    border-radius:32px;
+    overflow:hidden;
+    position:relative;
+    animation:popup 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    box-shadow:0 40px 80px rgba(0,0,0,0.15);
+}
+
+@keyframes popup{
+    from{ transform:scale(0.8); opacity:0; }
+    to{ transform:scale(1); opacity:1; }
+}
+
+/* Yashil tepa qism */
+.reg-header{
+    background:var(--green-gradient);
+    padding:36px 40px 28px;
+    color:white;
+    position:relative;
+}
+
+.reg-header .close-btn{
+    position:absolute;
+    top:18px;
+    right:22px;
+    font-size:26px;
+    cursor:pointer;
+    color:rgba(255,255,255,0.8);
+    line-height:1;
+    background:rgba(255,255,255,0.2);
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:0.2s;
+    border:none;
+    font-family:'Manrope',sans-serif;
+}
+
+.reg-header .close-btn:hover{
+    background:rgba(255,255,255,0.35);
+    color:#fff;
+}
+
+.reg-header h2{
+    font-size:26px;
+    font-weight:800;
+    margin-bottom:6px;
+}
+
+.reg-header p{
+    font-size:14px;
+    opacity:0.85;
+}
+
+/* Qadamlar ko'rsatkichi */
+.step-indicator{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-top:22px;
+}
+
+.step-dot{
+    width:28px;
+    height:6px;
+    border-radius:3px;
+    background:rgba(255,255,255,0.35);
+    transition:0.3s;
+}
+
+.step-dot.active{
+    background:#fff;
+    width:44px;
+}
+
+.step-dot.done{
+    background:rgba(255,255,255,0.7);
+}
+
+/* Shakl tanasi */
+.reg-body{
+    padding:32px 40px 36px;
+}
+
+/* Qadamlar */
+.step-panel{
+    display:none;
+}
+
+.step-panel.active{
+    display:block;
+    animation:fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn{
+    from{ opacity:0; transform:translateX(15px); }
+    to{ opacity:1; transform:translateX(0); }
+}
+
+/* Input guruhlari */
+.form-group{
+    margin-bottom:18px;
+}
+
+.form-group label{
+    display:block;
+    font-size:13px;
+    font-weight:700;
+    color:#555;
+    margin-bottom:7px;
+    letter-spacing:0.3px;
+}
+
+.form-group input,
+.form-group select{
+    width:100%;
+    padding:14px 16px;
+    border:1.5px solid #e5e5e5;
+    border-radius:14px;
+    font-size:15px;
+    outline:none;
+    transition:0.25s;
+    font-family:'Manrope',sans-serif;
+    color:var(--dark);
+    background:#fafafa;
+}
+
+.form-group input:focus,
+.form-group select:focus{
+    border-color:var(--green);
+    background:#fff;
+    box-shadow:0 0 0 4px rgba(33,179,99,0.1);
+}
+
+.form-group input::placeholder{
+    color:#bbb;
+}
+
+.form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+}
+
+/* Parol kuchi ko'rsatkichi */
+.password-wrapper{
+    position:relative;
+}
+
+.password-wrapper input{
+    padding-right:46px;
+}
+
+.eye-btn{
+    position:absolute;
+    right:14px;
+    top:50%;
+    transform:translateY(-50%);
+    background:none;
+    border:none;
+    cursor:pointer;
+    font-size:18px;
+    color:#aaa;
+    transition:0.2s;
+}
+
+.eye-btn:hover{
+    color:var(--green);
+}
+
+.strength-bar{
+    display:flex;
+    gap:4px;
+    margin-top:8px;
+}
+
+.strength-bar span{
+    flex:1;
+    height:4px;
+    border-radius:2px;
+    background:#eee;
+    transition:0.3s;
+}
+
+.strength-bar.weak span:nth-child(1){ background:#e74c3c; }
+.strength-bar.medium span:nth-child(1),
+.strength-bar.medium span:nth-child(2){ background:#f39c12; }
+.strength-bar.strong span:nth-child(1),
+.strength-bar.strong span:nth-child(2),
+.strength-bar.strong span:nth-child(3){ background:var(--green); }
+
+.strength-label{
+    font-size:12px;
+    color:#aaa;
+    margin-top:4px;
+}
+
+/* Telefon prefiksi */
+.phone-wrapper{
+    display:flex;
+    align-items:stretch;
+    border:1.5px solid #e5e5e5;
+    border-radius:14px;
+    overflow:hidden;
+    transition:0.25s;
+    background:#fafafa;
+}
+
+.phone-wrapper:focus-within{
+    border-color:var(--green);
+    background:#fff;
+    box-shadow:0 0 0 4px rgba(33,179,99,0.1);
+}
+
+.phone-prefix{
+    padding:14px 14px;
+    background:#f0f0f0;
+    font-weight:700;
+    font-size:15px;
+    color:#555;
+    border-right:1.5px solid #e5e5e5;
+    display:flex;
+    align-items:center;
+    white-space:nowrap;
+}
+
+.phone-wrapper input{
+    border:none !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+    flex:1;
+    background:transparent !important;
+}
+
+/* Checkbox */
+.checkbox-group{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    margin-bottom:18px;
+}
+
+.checkbox-group input[type="checkbox"]{
+    width:18px;
+    height:18px;
+    margin-top:2px;
+    accent-color:var(--green);
+    cursor:pointer;
+    flex-shrink:0;
+}
+
+.checkbox-group label{
+    font-size:13px;
+    color:#666;
+    cursor:pointer;
+}
+
+.checkbox-group label a{
+    color:var(--green);
+    text-decoration:none;
+    font-weight:700;
+}
+
+/* OTP */
+.otp-wrapper{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    margin:8px 0 4px;
+}
+
+.otp-input{
+    width:52px;
+    height:56px;
+    text-align:center;
+    font-size:22px;
+    font-weight:700;
+    border:1.5px solid #e5e5e5;
+    border-radius:14px;
+    outline:none;
+    transition:0.2s;
+    font-family:'Manrope',sans-serif;
+    background:#fafafa;
+}
+
+.otp-input:focus{
+    border-color:var(--green);
+    background:#fff;
+    box-shadow:0 0 0 4px rgba(33,179,99,0.1);
+}
+
+.otp-hint{
+    text-align:center;
+    font-size:13px;
+    color:#aaa;
+    margin-bottom:18px;
+}
+
+.resend-link{
+    background:none;
+    border:none;
+    color:var(--green);
+    font-weight:700;
+    cursor:pointer;
+    font-size:13px;
+    font-family:'Manrope',sans-serif;
+    text-decoration:underline;
+}
+
+/* Muvaffaqiyat holati */
+.success-state{
+    text-align:center;
+    padding:10px 0 20px;
+}
+
+.success-icon{
+    width:80px;
+    height:80px;
+    background:linear-gradient(135deg,#21b363,#2bd67b);
+    border-radius:50%;
+    margin:0 auto 20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:36px;
+    animation:popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.1s both;
+}
+
+@keyframes popIn{
+    from{ transform:scale(0); opacity:0; }
+    to{ transform:scale(1); opacity:1; }
+}
+
+.success-state h3{
+    font-size:22px;
+    margin-bottom:10px;
+}
+
+.success-state p{
+    color:var(--gray);
+    font-size:15px;
+    margin-bottom:24px;
+}
+
+/* Tugmalar */
+.reg-actions{
+    display:flex;
+    gap:12px;
+    margin-top:8px;
+}
+
+.btn-back{
+    flex:0 0 auto;
+    background:#f0f0f0;
+    color:#555;
+    border:none;
+    padding:14px 20px;
+    border-radius:14px;
+    font-weight:700;
+    cursor:pointer;
+    font-size:15px;
+    font-family:'Manrope',sans-serif;
+    transition:0.2s;
+}
+
+.btn-back:hover{
+    background:#e5e5e5;
+}
+
+.btn-next{
+    flex:1;
+    background:var(--green-gradient);
+    color:white;
+    border:none;
+    padding:15px;
+    border-radius:14px;
+    font-size:15px;
+    font-weight:700;
+    cursor:pointer;
+    font-family:'Manrope',sans-serif;
+    transition:0.3s;
+}
+
+.btn-next:hover{
+    box-shadow:0 6px 20px rgba(33,179,99,0.35);
+    transform:translateY(-1px);
+}
+
+.btn-next:active{
+    transform:translateY(0);
+}
+
+/* Divider */
+.divider{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:18px 0;
+    color:#ccc;
+    font-size:13px;
+}
+
+.divider::before,
+.divider::after{
+    content:'';
+    flex:1;
+    height:1px;
+    background:#eee;
+}
+
+/* Login havolasi */
+.login-link{
+    text-align:center;
+    font-size:14px;
+    color:#888;
+    margin-top:14px;
+}
+
+.login-link a{
+    color:var(--green);
+    font-weight:700;
+    text-decoration:none;
+}
+
+/* Xato xabar */
+.field-error{
+    color:#e74c3c;
+    font-size:12px;
+    margin-top:5px;
+    display:none;
+}
+
+.form-group.has-error input,
+.form-group.has-error select{
+    border-color:#e74c3c;
+}
+
+.form-group.has-error .field-error{
+    display:block;
+}
+
+/* FOOTER */
+
+footer{
+    background:var(--dark);
+    color:white;
+    padding:80px 20px 40px;
+    margin-top:100px;
+    border-radius:60px 60px 0 0;
+}
+
+.footer-container{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:50px;
+}
+
+.footer-col h4{
+    margin-bottom:20px;
+}
+
+.footer-col ul{
+    list-style:none;
+}
+
+.footer-col ul li{
+    margin-bottom:10px;
+}
+
+.footer-col ul li a{
+    color:#aaa;
+    text-decoration:none;
+}
+
+.footer-col ul li a:hover{
+    color:var(--green);
+}
+
+.footer-bottom{
+    text-align:center;
+    margin-top:50px;
+    color:#666;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+    nav{ display:none; }
+    .hero-content{ flex-direction:column; text-align:center; }
+    .hero-text h1{ font-size:42px; }
+    .hero-image{ order:-1; }
+}
+
+@media(max-width:1080px){
+    .reg-header{ padding:28px 24px 22px; }
+    .reg-body{ padding:24px 24px 28px; }
+    .form-row{ grid-template-columns:1fr; }
+    .otp-input{ width:1080px; height:2340px; font-size:20px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="nav-container">
+        <div class="logo">UZPAYNET</div>
+        <nav>
+            <ul>
+                <li><a href="#tolovlar">To'lovlar</a></li>
+                <li><a href="#">O'tkazmalar</a></li>
+                <li><a href="https://paynet.uz/uz/stocks/paynet-app">Keshbek</a></li>
+                <li><a href="https://paynet.uz/uz/contacts">Yordam</a></li>
+            </ul>
+        </nav>
+        <button class="btn-reg" onclick="openRegModal()">
+            Ro'yxatdan o'tish
+        </button>
+    </div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-text">
+            <h1>To'lovlarni <span>oson</span> amalga oshiring</h1>
+            <p>Paynet orqali barcha xizmatlarga online to'lov qiling va keshbek oling.</p>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1601597111158-2fceff292cdc?q=80&w=1200&auto=format&fit=crop" alt="payment">
+        </div>
+    </div>
+</section>
+
+<!-- XIZMATLAR -->
+
+<section id="tolovlar">
+    <div class="section-title">
+        <h2>Xizmatlar</h2>
+    </div>
+    <div class="grid">
+        <div class="card">
+            <span class="icon">📱</span>
+            <h3>Mobil aloqa</h3>
+            <p>Mobil operatorlarga tezkor to'lov.</p>
+            <button class="pay-btn" onclick="openPayModal()">To'lash</button>
+        </div>
+        <div class="card">
+            <span class="icon">💳</span>
+            <h3>O'tkazmalar</h3>
+            <p>Kartadan kartaga pul yuborish.</p>
+            <button class="pay-btn" onclick="openPayModal()">To'lash</button>
+        </div>
+        <div class="card">
+            <span class="icon">⚡</span>
+            <h3>Elektr</h3>
+            <p>Elektr energiyasi uchun to'lov.</p>
+            <button class="pay-btn" onclick="openPayModal()">To'lash</button>
+        </div>
+        <div class="card">
+            <span class="icon">🔥</span>
+            <h3>Gaz</h3>
+            <p>Gaz xizmatlari uchun online to'lov.</p>
+            <button class="pay-btn" onclick="openPayModal()">To'lash</button>
+        </div>
+        <div class="card">
+            <span class="icon">💧</span>
+            <h3>Suv</h3>
+            <p>Suv va kanalizatsiya to'lovlari.</p>
+            <button class="pay-btn" onclick="openPayModal()">To'lash</button>
+        </div>
+        <div class="card">
+            <span class="icon">🌐</span>
+            <h3>Internet</h3>
+            <p>Internet provayder xizmatlari.</p>
+            <button class="pay-btn" onclick="openPayModal()">To'lash</button>
+        </div>
+    </div>
+</section>
+
+<!-- TO'LOV MODAL -->
+
+<div class="payment-modal" id="paymentModal" onclick="handlePayOverlay(event)">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closePayModal()">×</span>
+        <h2>To'lov qilish</h2>
+        <form onsubmit="return false;">
+            <input type="text" placeholder="Hisob raqam">
+            <input type="text" placeholder="Telefon raqam">
+            <input type="number" placeholder="Summa">
+            <select>
+                <option>To'lov turi</option>
+                <option>Elektr</option>
+                <option>Gaz</option>
+                <option>Suv</option>
+                <option>Internet</option>
+                <option>Mobil aloqa</option>
+            </select>
+            <button type="submit" class="submit-btn">To'lovni amalga oshirish</button>
+        </form>
+    </div>
+</div>
+
+<!-- ============================================
+     RO'YXATDAN O'TISH MODAL
+     ============================================ -->
+
+<div class="reg-modal" id="regModal" onclick="handleRegOverlay(event)">
+    <div class="reg-box" id="regBox">
+
+        <!-- Yashil tepa sarlavha -->
+        <div class="reg-header">
+            <button class="close-btn" onclick="closeRegModal()" aria-label="Yopish">×</button>
+            <h2 id="regTitle">Hisob yaratish</h2>
+            <p id="regSubtitle">O'zbekistondagi eng qulay to'lov tizimi</p>
+            <div class="step-indicator">
+                <div class="step-dot active" id="dot1"></div>
+                <div class="step-dot" id="dot2"></div>
+                <div class="step-dot" id="dot3"></div>
+            </div>
+        </div>
+
+        <!-- Shakl tanasi -->
+        <div class="reg-body">
+
+            <!-- 1-qadam: Shaxsiy ma'lumotlar -->
+            <div class="step-panel active" id="step1">
+
+                <div class="form-row">
+                    <div class="form-group" id="fg-firstname">
+                        <label>Ism</label>
+                        <input type="text" id="firstname" placeholder="Alisher">
+                        <div class="field-error">Ism kiritilishi shart</div>
+                    </div>
+                    <div class="form-group" id="fg-lastname">
+                        <label>Familiya</label>
+                        <input type="text" id="lastname" placeholder="Umarov">
+                        <div class="field-error">Familiya kiritilishi shart</div>
+                    </div>
+                </div>
+
+                <div class="form-group" id="fg-email">
+                    <label>Email manzil</label>
+                    <input type="email" id="email" placeholder="alisher@gmail.com">
+                    <div class="field-error">To'g'ri email kiriting</div>
+                </div>
+
+                <div class="form-group" id="fg-phone">
+                    <label>Telefon raqam</label>
+                    <div class="phone-wrapper">
+                        <span class="phone-prefix">🇺🇿 +998</span>
+                        <input type="tel" id="phone" placeholder="90 123 45 67" maxlength="12">
+                    </div>
+                    <div class="field-error" id="phone-error">Telefon raqam kiritilishi shart</div>
+                </div>
+
+                <div class="form-group" id="fg-dob">
+                    <label>Tug'ilgan sana</label>
+                    <input type="date" id="dob">
+                    <div class="field-error">Tug'ilgan sana kiritilishi shart</div>
+                </div>
+
+                <div class="reg-actions">
+                    <button class="btn-next" onclick="goStep(2)">Davom etish →</button>
+                </div>
+
+                <div class="login-link">
+                    Hisobingiz bormi? <a href="#">Kirish</a>
+                </div>
+
+            </div>
+
+            <!-- 2-qadam: Parol -->
+            <div class="step-panel" id="step2">
+
+                <div class="form-group" id="fg-pass">
+                    <label>Parol</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" placeholder="Kamida 8 ta belgi" oninput="checkStrength()">
+                        <button class="eye-btn" onclick="togglePass('password', this)" type="button">👁</button>
+                    </div>
+                    <div class="strength-bar" id="strengthBar">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <div class="strength-label" id="strengthLabel">Parol kuchini tekshirish</div>
+                    <div class="field-error">Parol kamida 8 ta belgi bo'lishi kerak</div>
+                </div>
+
+                <div class="form-group" id="fg-passconf">
+                    <label>Parolni tasdiqlash</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="passconf" placeholder="Parolni takrorlang">
+                        <button class="eye-btn" onclick="togglePass('passconf', this)" type="button">👁</button>
+                    </div>
+                    <div class="field-error">Parollar mos kelmaydi</div>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="agree">
+                    <label for="agree">
+                        Men <a href="#">foydalanish shartlari</a> va
+                        <a href="#">maxfiylik siyosati</a> bilan roziman
+                    </label>
+                </div>
+
+                <div class="reg-actions">
+                    <button class="btn-back" onclick="goStep(1)">← Orqaga</button>
+                    <button class="btn-next" onclick="goStep(3)">Tasdiqlash →</button>
+                </div>
+
+            </div>
+
+            <!-- 3-qadam: SMS tasdiqlash -->
+            <div class="step-panel" id="step3">
+
+                <div style="text-align:center; margin-bottom:20px;">
+                    <div style="font-size:48px; margin-bottom:12px;">📲</div>
+                    <p style="font-size:15px; color:#555; margin-bottom:4px;">
+                        Quyidagi raqamga SMS yuborildi:
+                    </p>
+                    <p style="font-weight:800; font-size:17px; color:var(--green);" id="displayPhone">+998 90 123 45 67</p>
+                </div>
+
+                <div class="otp-hint">6 xonali kodni kiriting</div>
+
+                <div class="otp-wrapper">
+                    <input class="otp-input" maxlength="1" type="tel" oninput="otpMove(this,0)" id="otp0">
+                    <input class="otp-input" maxlength="1" type="tel" oninput="otpMove(this,1)" id="otp1">
+                    <input class="otp-input" maxlength="1" type="tel" oninput="otpMove(this,2)" id="otp2">
+                    <input class="otp-input" maxlength="1" type="tel" oninput="otpMove(this,3)" id="otp3">
+                    <input class="otp-input" maxlength="1" type="tel" oninput="otpMove(this,4)" id="otp4">
+                    <input class="otp-input" maxlength="1" type="tel" oninput="otpMove(this,5)" id="otp5">
+                </div>
+
+                <p style="text-align:center; font-size:13px; color:#aaa; margin:14px 0 20px;">
+                    Kelmadimi? <button class="resend-link" onclick="resendOTP()">Qayta yuborish</button>
+                    <span id="countdown" style="color:#aaa;"></span>
+                </p>
+
+                <div class="reg-actions">
+                    <button class="btn-back" onclick="goStep(2)">← Orqaga</button>
+                    <button class="btn-next" onclick="finishReg()">Tasdiqlash ✓</button>
+                </div>
+
+            </div>
+
+            <!-- Muvaffaqiyat holati -->
+            <div class="step-panel" id="stepSuccess">
+                <div class="success-state">
+                    <div class="success-icon">✓</div>
+                    <h3>Tabriklaymiz!</h3>
+                    <p>Hisobingiz muvaffaqiyatli yaratildi.<br>Endi to'lovlarni oson amalga oshiring.</p>
+                    <button class="btn-next" onclick="closeRegModal()" style="max-width:240px; margin:0 auto; display:block;">
+                        Boshlash →
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-col">
+            <h4>UZPAYNET</h4>
+            <p style="color:#aaa;">O'zbekistondagi zamonaviy online to'lov tizimi.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Xizmatlar</h4>
+            <ul>
+                <li><a href="#">To'lovlar</a></li>
+                <li><a href="#">O'tkazmalar</a></li>
+                <li><a href="#">Hamyon</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Yordam</h4>
+            <ul>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Aloqa</a></li>
+                <li><a href="#">Xavfsizlik</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        © 2026 UZPAYNET. Barcha huquqlar himoyalangan.
+    </div>
+</footer>
+
+<script>
+
+/* ---- TO'LOV MODAL ---- */
+
+const payModal = document.getElementById("paymentModal");
+
+function openPayModal(){ payModal.classList.add("active"); }
+function closePayModal(){ payModal.classList.remove("active"); }
+function handlePayOverlay(e){ if(e.target === payModal) closePayModal(); }
+
+/* ---- RO'YXATDAN O'TISH MODAL ---- */
+
+const regModal = document.getElementById("regModal");
+let currentStep = 1;
+let countdownTimer = null;
+
+function openRegModal(){
+    regModal.classList.add("active");
+    document.body.style.overflow = "hidden";
+    goStep(1, true);
+}
+
+function closeRegModal(){
+    regModal.classList.remove("active");
+    document.body.style.overflow = "";
+    if(countdownTimer) clearInterval(countdownTimer);
+}
+
+function handleRegOverlay(e){
+    if(e.target === regModal) closeRegModal();
+}
+
+/* Qadamlar o'tkazish */
+function goStep(num, init){
+    if(!init && num > currentStep){
+        if(!validateStep(currentStep)) return;
+    }
+
+    currentStep = num;
+
+    document.querySelectorAll(".step-panel").forEach(p => p.classList.remove("active"));
+    document.getElementById("step" + num).classList.add("active");
+
+    const dots = [
+        document.getElementById("dot1"),
+        document.getElementById("dot2"),
+        document.getElementById("dot3")
+    ];
+
+    dots.forEach((d,i) => {
+        d.classList.remove("active","done");
+        if(i + 1 < num) d.classList.add("done");
+        if(i + 1 === num) d.classList.add("active");
+    });
+
+    const titles = [
+        "Hisob yaratish",
+        "Parol o'rnatish",
+        "Tasdiqlash"
+    ];
+    const subs = [
+        "O'zbekistondagi eng qulay to'lov tizimi",
+        "Xavfsiz parol tanlang",
+        "SMS orqali tasdiqlang"
+    ];
+
+    document.getElementById("regTitle").textContent = titles[num-1];
+    document.getElementById("regSubtitle").textContent = subs[num-1];
+
+    if(num === 3){
+        const ph = document.getElementById("phone").value;
+        document.getElementById("displayPhone").textContent = "+998 " + ph;
+        startCountdown(60);
+    }
+}
+
+/* Tasdiqlash */
+function validateStep(step){
+    let ok = true;
+
+    if(step === 1){
+        const fields = [
+            { id:"firstname", fgId:"fg-firstname", test: v => v.trim().length > 0 },
+            { id:"lastname",  fgId:"fg-lastname",  test: v => v.trim().length > 0 },
+            { id:"email",     fgId:"fg-email",     test: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+            { id:"phone",     fgId:"fg-phone",     test: v => v.replace(/\s/g,"").length >= 9 },
+            { id:"dob",       fgId:"fg-dob",       test: v => v !== "" }
+        ];
+        fields.forEach(f => {
+            const val = document.getElementById(f.id).value;
+            const fg  = document.getElementById(f.fgId);
+            if(!f.test(val)){
+                fg.classList.add("has-error");
+                ok = false;
+            } else {
+                fg.classList.remove("has-error");
+            }
+        });
+    }
+
+    if(step === 2){
+        const pass     = document.getElementById("password").value;
+        const passconf = document.getElementById("passconf").value;
+        const agree    = document.getElementById("agree").checked;
+        let ok2 = true;
+
+        const fgPass = document.getElementById("fg-pass");
+        if(pass.length < 8){
+            fgPass.classList.add("has-error");
+            ok2 = false;
+        } else {
+            fgPass.classList.remove("has-error");
+        }
+
+        const fgConf = document.getElementById("fg-passconf");
+        if(pass !== passconf || passconf === ""){
+            fgConf.classList.add("has-error");
+            ok2 = false;
+        } else {
+            fgConf.classList.remove("has-error");
+        }
+
+        if(!agree){
+            alert("Foydalanish shartlariga rozilik bering.");
+            ok2 = false;
+        }
+
+        if(!ok2) ok = false;
+    }
+
+    return ok;
+}
+
+/* Parol kuchi */
+function checkStrength(){
+    const pass = document.getElementById("password").value;
+    const bar  = document.getElementById("strengthBar");
+    const lbl  = document.getElementById("strengthLabel");
+    bar.className = "strength-bar";
+
+    if(pass.length === 0){
+        lbl.textContent = "Parol kuchini tekshirish";
+        return;
+    }
+
+    let score = 0;
+    if(pass.length >= 8) score++;
+    if(/[A-Z]/.test(pass) && /[a-z]/.test(pass)) score++;
+    if(/[0-9]/.test(pass) && /[^A-Za-z0-9]/.test(pass)) score++;
+
+    if(score === 1){ bar.classList.add("weak");   lbl.textContent = "Zaif parol"; lbl.style.color="#e74c3c"; }
+    if(score === 2){ bar.classList.add("medium"); lbl.textContent = "O'rtacha parol"; lbl.style.color="#f39c12"; }
+    if(score === 3){ bar.classList.add("strong"); lbl.textContent = "Kuchli parol"; lbl.style.color="var(--green)"; }
+}
+
+/* Parolni ko'rsatish/yashirish */
+function togglePass(id, btn){
+    const inp = document.getElementById(id);
+    if(inp.type === "password"){
+        inp.type = "text";
+        btn.textContent = "😑";
+    } else {
+        inp.type = "password";
+        btn.textContent = "😐";
+    }
+}
+
+/* OTP kiritish */
+function otpMove(el, idx){
+    el.value = el.value.replace(/[^0-9]/g,"");
+    if(el.value && idx < 5){
+        document.getElementById("otp" + (idx+1)).focus();
+    }
+}
+
+/* Qayta yuborish sanash */
+function startCountdown(sec){
+    if(countdownTimer) clearInterval(countdownTimer);
+    const cd = document.getElementById("countdown");
+    let s = sec;
+    cd.textContent = "(" + s + "s)";
+    document.querySelector(".resend-link").disabled = true;
+
+    countdownTimer = setInterval(function(){
+        s--;
+        cd.textContent = "(" + s + "s)";
+        if(s <= 0){
+            clearInterval(countdownTimer);
+            cd.textContent = "";
+            document.querySelector(".resend-link").disabled = false;
+        }
+    }, 1000);
+}
+
+function resendOTP(){
+    startCountdown(60);
+}
+
+/* Yakunlash */
+function finishReg(){
+    const otpVal = Array.from({length:6}, (_,i) => document.getElementById("otp"+i).value).join("");
+    if(otpVal.length < 6){
+        alert("Iltimos, 6 xonali kodni to'liq kiriting.");
+        return;
+    }
+
+    if(countdownTimer) clearInterval(countdownTimer);
+
+    document.querySelectorAll(".step-panel").forEach(p => p.classList.remove("active"));
+    document.getElementById("stepSuccess").classList.add("active");
+
+    document.getElementById("dot1").classList.remove("active");
+    document.getElementById("dot1").classList.add("done");
+    document.getElementById("dot2").classList.remove("active");
+    document.getElementById("dot2").classList.add("done");
+    document.getElementById("dot3").classList.remove("active");
+    document.getElementById("dot3").classList.add("done");
+
+    document.getElementById("regTitle").textContent = "Muvaffaqiyat! 🎉";
+    document.getElementById("regSubtitle").textContent = "Xush kelibsiz, UZPAYNET!";
+}
+
+/* Escape tugmasi */
+document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){
+        closeRegModal();
+        closePayModal();
+    }
+});
+
+</script>
+
+</body>
+</html>
